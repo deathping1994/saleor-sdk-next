@@ -1270,6 +1270,7 @@ export const UPDATE_CHECKOUT_SHIPPING_METHOD_MUTATION_NEXT = gql`
           couponDiscount
           prepaidDiscountAmount
           platformChargeAmount
+          codCharge
         }
         cashback {
           amount

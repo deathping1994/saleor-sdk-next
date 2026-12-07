@@ -73,6 +73,7 @@ export interface CartSDK {
 
   prepaidDiscount?: any;
   platformCharge?:any;
+  codCharge?: any;
 
   cashbackDiscount?: any;
 
@@ -268,6 +269,8 @@ export const cart = ({
               updatedCheckout?.paymentMethod?.cashbackDiscountAmount,
             platformCharge:
               updatedCheckout?.paymentMethod?.platformChargeAmount || 0,
+            codCharge:
+              (updatedCheckout?.paymentMethod as any)?.codCharge || 0,
           },
           cashback: updatedCheckout?.cashback,
         },
@@ -534,7 +537,10 @@ export const cart = ({
                   ?.cashbackDiscountAmount,
               platformCharge:
                 res?.data?.checkoutLineDelete?.checkout?.paymentMethod
-                  ?.platformChargeAmount || 0
+                  ?.platformChargeAmount || 0,
+              codCharge:
+                (res?.data?.checkoutLineDelete?.checkout?.paymentMethod as any)
+                  ?.codCharge || 0
             },
             cashback: res?.data?.checkoutLineDelete?.checkout?.cashback,
           },
@@ -692,6 +698,8 @@ export const cart = ({
                     updatedCheckout?.paymentMethod?.cashbackDiscountAmount,
                   platformCharge:
                     updatedCheckout?.paymentMethod?.platformChargeAmount || 0,
+                  codCharge:
+                    (updatedCheckout?.paymentMethod as any)?.codCharge || 0,
                 },
                 cashback: res?.data?.cashback,
               },
@@ -949,6 +957,9 @@ export const cart = ({
               platformCharge:
                 res.data?.checkoutLinesAdd?.checkout?.paymentMethod
                   ?.platformChargeAmount || 0,
+              codCharge:
+                (res.data?.checkoutLinesAdd?.checkout?.paymentMethod as any)
+                  ?.codCharge || 0,
             },
             cashback: res.data?.checkoutLinesAdd?.checkout?.cashback,
           },
@@ -1098,6 +1109,9 @@ export const cart = ({
               platformCharge:
                 res.data?.checkoutCreate?.checkout?.paymentMethod
                   ?.platformChargeAmount || 0,
+              codCharge:
+                (res.data?.checkoutCreate?.checkout?.paymentMethod as any)
+                  ?.codCharge || 0,
             },
             cashback: res.data?.checkoutCreate?.checkout?.cashback,
           },
@@ -1257,6 +1271,8 @@ export const cart = ({
                     updatedCheckout?.paymentMethod?.cashbackDiscountAmount,
                   platformCharge:
                     updatedCheckout?.paymentMethod?.platformChargeAmount || 0,
+                  codCharge:
+                    (updatedCheckout?.paymentMethod as any)?.codCharge || 0,
                 },
                 cashback: updatedCheckout?.cashback,
               },
@@ -1391,7 +1407,8 @@ export const cart = ({
                 couponDiscount: updatedCheckout?.paymentMethod?.couponDiscount,
                 cashbackDiscount:
                   updatedCheckout?.paymentMethod?.cashbackDiscountAmount,
-                platformCharge: updatedCheckout?.paymentMethod?.platformChargeAmount || 0
+                platformCharge: updatedCheckout?.paymentMethod?.platformChargeAmount || 0,
+                codCharge: (updatedCheckout?.paymentMethod as any)?.codCharge || 0
               },
               cashback: updatedCheckout?.cashback,
             },
@@ -1597,7 +1614,8 @@ export const cart = ({
                       updatedCheckout?.paymentMethod?.couponDiscount,
                     cashbackDiscount:
                       updatedCheckout?.paymentMethod?.cashbackDiscountAmount,
-                    platformCharge:updatedCheckout?.paymentMethod?.platformChargeAmount || 0
+                    platformCharge:updatedCheckout?.paymentMethod?.platformChargeAmount || 0,
+                    codCharge: (updatedCheckout?.paymentMethod as any)?.codCharge || 0
                   },
                   cashback: res?.data?.cashback,
                 },
@@ -1728,6 +1746,9 @@ export const cart = ({
                 platformCharge:
                   res?.data?.checkoutLinesUpdate?.checkout?.paymentMethod
                     ?.platformChargeAmount || 0,
+                codCharge:
+                  (res?.data?.checkoutLinesUpdate?.checkout?.paymentMethod as any)
+                    ?.codCharge || 0,
               },
               cashback: res?.data?.checkoutLinesUpdate?.checkout?.cashback,
             },
@@ -2142,7 +2163,10 @@ export const cart = ({
                   ?.cashbackDiscountAmount,
               platformCharge:
                 res?.data?.checkoutLinesUpdate?.checkout?.paymentMethod
-                  ?.platformChargeAmount || 0
+                  ?.platformChargeAmount || 0,
+              codCharge:
+                (res?.data?.checkoutLinesUpdate?.checkout?.paymentMethod as any)
+                  ?.codCharge || 0
             },
             cashback: res?.data?.checkoutLinesUpdate?.checkout?.cashback,
           },

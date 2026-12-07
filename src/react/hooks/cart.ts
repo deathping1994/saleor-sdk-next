@@ -94,6 +94,9 @@ export const useCartState = () => {
     platformCharge: createTaxedPriceFromAmount(
         data?.localCheckoutDiscounts?.platformCharge
       ) || defaultPrice || 0,
+    codCharge: createTaxedPriceFromAmount(
+        data?.localCheckoutDiscounts?.codCharge
+      ) || defaultPrice || 0,
     prepaidDiscount:
       createTaxedPriceFromAmount(
         data?.localCheckoutDiscounts?.prepaidDiscount

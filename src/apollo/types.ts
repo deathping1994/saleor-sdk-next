@@ -5769,6 +5769,7 @@ export type DiscountsType = {
   prepaidDiscount: Maybe<Scalars['Decimal']>;
   cashbackDiscount: Maybe<Scalars['Decimal']>;
   platformCharge: Maybe<Scalars['Decimal']>;
+  codCharge: Maybe<Scalars['Decimal']>;
 };
 
 /** Represents shop's domain. */
@@ -13663,6 +13664,7 @@ export type PaymentMethodType = Node & ObjectWithMetadata & {
   meta: Array<Maybe<MetaStore>>;
   couponDiscount: Maybe<Scalars['String']>;
   platformChargeAmount: Scalars['Float'];
+  codCharge: Maybe<Scalars['Float']>;
 };
 
 /** Refunds the captured payment amount. */
@@ -22362,7 +22364,7 @@ export type UpdateCheckoutShippingMethodNextMutationVariables = Exact<{
 
 
 export type UpdateCheckoutShippingMethodNextMutation = { checkoutShippingMethodUpdate: Maybe<{ checkout: Maybe<(
-      { paymentMethod: Maybe<Pick<PaymentMethodType, 'cashbackDiscountAmount' | 'couponDiscount' | 'prepaidDiscountAmount'|'platformChargeAmount'>>, cashback: Maybe<Pick<CashbackType, 'amount' | 'willAddOn'>> }
+      { paymentMethod: Maybe<Pick<PaymentMethodType, 'cashbackDiscountAmount' | 'couponDiscount' | 'prepaidDiscountAmount' | 'platformChargeAmount' | 'codCharge'>>, cashback: Maybe<Pick<CashbackType, 'amount' | 'willAddOn'>> }
       & CheckoutFragment
     )>, errors: Array<CheckoutErrorFragment> }> };
 
@@ -22437,7 +22439,7 @@ export type GetLocalCheckoutQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetLocalCheckoutQuery = (
   Pick<Query, 'useCashback' | 'checkoutLoading' | 'userWalletBalance'>
-  & { localCheckout: Maybe<CheckoutFragment>, localCheckoutDiscounts: Maybe<Pick<DiscountsType, 'prepaidDiscount' | 'couponDiscount' | 'cashbackDiscount'|'platformCharge'>>, localCashback: Maybe<Pick<CashbackType, 'amount' | 'willAddOn'>>, recentOrder: Maybe<OrderDetailFragment> }
+  & { localCheckout: Maybe<CheckoutFragment>, localCheckoutDiscounts: Maybe<Pick<DiscountsType, 'prepaidDiscount' | 'couponDiscount' | 'cashbackDiscount' | 'platformCharge' | 'codCharge'>>, localCashback: Maybe<Pick<CashbackType, 'amount' | 'willAddOn'>>, recentOrder: Maybe<OrderDetailFragment> }
 );
 
 export type DiscountsAndCashbackQueryVariables = Exact<{
@@ -22445,7 +22447,7 @@ export type DiscountsAndCashbackQueryVariables = Exact<{
 }>;
 
 
-export type DiscountsAndCashbackQuery = { checkoutDiscounts: Maybe<Pick<DiscountsType, 'prepaidDiscount' | 'couponDiscount' | 'cashbackDiscount'|'platformCharge'>>, cashback: Maybe<Pick<CashbackType, 'amount' | 'willAddOn'>> };
+export type DiscountsAndCashbackQuery = { checkoutDiscounts: Maybe<Pick<DiscountsType, 'prepaidDiscount' | 'couponDiscount' | 'cashbackDiscount' | 'platformCharge' | 'codCharge'>>, cashback: Maybe<Pick<CashbackType, 'amount' | 'willAddOn'>> };
 
 export type UserCheckoutDetailsQueryVariables = Exact<{checkoutTag?: string | null;}>;
 
@@ -23663,6 +23665,7 @@ export const RemoveCheckoutLineDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -23721,6 +23724,7 @@ export const UpdateCheckoutShippingAddressDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -23790,6 +23794,7 @@ export const UpdateCheckoutShippingAddressNewDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -23977,6 +23982,7 @@ export const AddCheckoutPromoCodeDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24032,6 +24038,7 @@ export const RemoveCheckoutPromoCodeDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24181,6 +24188,7 @@ export const CheckoutPaymentMethodUpdateDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24696,6 +24704,7 @@ export const CheckoutCustomerAttachNewDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24747,6 +24756,7 @@ export const AddCheckoutLineNextDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24802,6 +24812,7 @@ export const CreateCheckoutNextDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24852,6 +24863,7 @@ export const UpdateCheckoutShippingMethodNextDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -24907,6 +24919,7 @@ export const UpdateCheckoutLineNextDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount
@@ -25207,6 +25220,7 @@ export const GetLocalCheckoutDocument = gql`
     couponDiscount
     cashbackDiscount
     platformCharge
+    codCharge
   }
   localCashback @client {
     amount
@@ -25254,6 +25268,8 @@ export const DiscountsAndCashbackQueryDocument = gql`
     prepaidDiscount
     couponDiscount
     cashbackDiscount
+    platformCharge
+    codCharge
   }
   cashback(checkoutToken: $token) {
     amount
@@ -25300,6 +25316,7 @@ export const UserCheckoutDetailsDocument = gql`
         couponDiscount
         prepaidDiscountAmount
         platformChargeAmount
+        codCharge
       }
       cashback {
         amount

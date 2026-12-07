@@ -12,6 +12,7 @@ export interface DiscountsAndCashbackQuery_checkoutDiscounts {
   couponDiscount: any | null;
   cashbackDiscount: any | null;
   platformCharge?:any | null;
+  codCharge?: any | null;
 }
 
 export interface DiscountsAndCashbackQuery_cashback {

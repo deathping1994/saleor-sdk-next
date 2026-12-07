@@ -67,7 +67,8 @@ export const setLocalCheckoutInCache = async (
           prepaidDiscount: "0",
           couponDiscount: "0",
           cashbackDiscount: "0",
-          platformCharge:"0"
+          platformCharge:"0",
+          codCharge: "0"
         },
         localCashback: {
           amount: "0",
@@ -142,6 +143,9 @@ export const setLocalCheckoutInCache = async (
               platformCharge:
                 resShipping.data?.checkoutShippingMethodUpdate?.checkout
                   ?.paymentMethod?.platformChargeAmount || 0,
+              codCharge:
+                resShipping.data?.checkoutShippingMethodUpdate?.checkout
+                  ?.paymentMethod?.codCharge || 0,
             },
             cashback:
               resShipping.data?.checkoutShippingMethodUpdate?.checkout
@@ -201,7 +205,8 @@ export const setLocalCheckoutInCache = async (
           prepaidDiscount: checkout?.paymentMethod?.prepaidDiscountAmount,
           couponDiscount: checkout?.paymentMethod?.couponDiscount,
           cashbackDiscount: checkout?.paymentMethod?.cashbackDiscountAmount,
-          platformCharge: checkout?.paymentMethod?.platformChargeAmount || 0
+          platformCharge: checkout?.paymentMethod?.platformChargeAmount || 0,
+          codCharge: checkout?.paymentMethod?.codCharge || 0
         },
         cashback: checkout?.cashback,
       },
@@ -258,7 +263,9 @@ export const getLatestCheckout = async (
                 ?.cashbackDiscountAmount,
             platformCharge:
               checkoutDetailRes?.data?.checkout?.paymentMethod
-                ?.platformChargeAmount || 0
+                ?.platformChargeAmount || 0,
+            codCharge:
+              (checkoutDetailRes?.data?.checkout?.paymentMethod as any)?.codCharge || 0
           },
           cashback: checkoutDetailRes?.data?.checkout?.cashback,
         },
@@ -339,6 +346,9 @@ export const checkoutRecalculationUtil = async (
             platformCharge:
               checkoutDetailRes?.data?.checkoutRecalculation?.paymentMethod
                 ?.platformChargeAmount || 0,
+            codCharge:
+              (checkoutDetailRes?.data?.checkoutRecalculation?.paymentMethod as any)
+                ?.codCharge || 0,
           },
           cashback: checkoutDetailRes?.data?.checkoutRecalculation?.cashback,
         },
@@ -406,7 +416,9 @@ export const getCheckoutPayments = async (
           cashbackDiscount:
             updatedCheckoutDetails?.paymentMethod?.cashbackDiscountAmount,
           platformCharge:
-            updatedCheckoutDetails?.paymentMethod?.platformChargeAmount || "0"
+            updatedCheckoutDetails?.paymentMethod?.platformChargeAmount || "0",
+          codCharge:
+            updatedCheckoutDetails?.paymentMethod?.codCharge || "0"
         },
         cashback: updatedCheckoutDetails?.cashback,
       },

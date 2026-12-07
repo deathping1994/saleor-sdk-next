@@ -292,6 +292,7 @@ const getTypePolicies = (autologin: boolean): TypedTypePolicies => ({
                 couponDiscount: discounts?.checkoutDiscounts?.couponDiscount ?discounts?.checkoutDiscounts?.couponDiscount : "0",
                 cashbackDiscount: discounts?.checkoutDiscounts?.cashbackDiscount ? discounts?.checkoutDiscounts?.cashbackDiscount : "0",
                 platformCharge: discounts?.checkoutDiscounts?.platformCharge ? discounts?.checkoutDiscounts?.platformCharge : "0",
+                codCharge: discounts?.checkoutDiscounts?.codCharge ? discounts?.checkoutDiscounts?.codCharge : "0",
              };
 
             return (
@@ -299,7 +300,8 @@ const getTypePolicies = (autologin: boolean): TypedTypePolicies => ({
                 prepaidDiscount: "0",
                 couponDiscount: "0",
                 cashbackDiscount: "0",
-                platformCharge:"0"
+                platformCharge:"0",
+                codCharge: "0"
               }
             );
           }
@@ -309,7 +311,8 @@ const getTypePolicies = (autologin: boolean): TypedTypePolicies => ({
               prepaidDiscount: "0",
               couponDiscount: "0",
               cashbackDiscount: "0",
-              platformCharge:"0"
+              platformCharge:"0",
+              codCharge: "0"
             }
           );
         },

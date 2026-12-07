@@ -41,6 +41,7 @@ export const dummyCheckoutFields = {
     couponDiscount: "0",
     prepaidDiscountAmount: 0,
     platformChargeAmount:0,
+    codCharge: 0,
     __typename: "PaymentMethodType",
   },
   shippingAddress: null,

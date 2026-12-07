@@ -109,6 +109,7 @@ export const GET_LOCAL_CHECKOUT = gql`
       couponDiscount
       cashbackDiscount
       platformCharge
+      codCharge
     }
     localCashback @client {
       amount
@@ -130,6 +131,7 @@ export const GET_DISCOUNT_CASHBACK_QUERY = gql`
       couponDiscount
       cashbackDiscount
       platformCharge
+      codCharge
     }
     cashback(checkoutToken: $token) {
       amount
