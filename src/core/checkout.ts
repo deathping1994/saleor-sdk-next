@@ -900,6 +900,7 @@ export const checkout = ({
     updateShippingMethod = true,
     isRecalculate = true
   ) => {
+    console.log("PARTH: checkoutPaymentMethodUpdate called")
     client.writeQuery({
       query: GET_LOCAL_CHECKOUT,
       data: {
@@ -931,13 +932,41 @@ export const checkout = ({
         mutation: CHECKOUT_PAYMENT_METHOD_UPDATE,
         variables,
         update: (_, { data }) => {
+          const updatedCheckout = data?.checkoutPaymentMethodUpdate?.checkout;
+          console.log("PARTH: updatedCheckout::", updatedCheckout)
+
           setLocalCheckoutInCache(
             client,
-            data?.checkoutPaymentMethodUpdate?.checkout,
+            updatedCheckout,
             updateShippingMethod
           );
-          if (data?.checkoutPaymentMethodUpdate?.checkout?.id) {
-            storage.setCheckout(data?.checkoutPaymentMethodUpdate?.checkout);
+          if (updatedCheckout?.id) {
+            storage.setCheckout(updatedCheckout);
+          }
+
+          if (updatedCheckout) {
+            const paymentMethod = updatedCheckout.paymentMethod;
+            const discounts = {
+              __typename: "DiscountsType",
+              checkoutDiscounts: {
+                prepaidDiscount: paymentMethod?.prepaidDiscountAmount,
+                couponDiscount: paymentMethod?.couponDiscount,
+                cashbackDiscount: paymentMethod?.cashbackDiscountAmount,
+                platformCharge: paymentMethod?.platformChargeAmount || 0,
+                codCharge: paymentMethod?.codCharge || "0",
+              },
+              cashback: updatedCheckout.cashback,
+            };
+            console.log("PARTH: discounts::", discounts)
+
+            storage.setDiscounts(discounts);
+            client.writeQuery({
+              query: GET_LOCAL_CHECKOUT,
+              data: {
+                localCheckoutDiscounts: discounts.checkoutDiscounts,
+                localCashback: discounts.cashback,
+              },
+            });
           }
         },
       });

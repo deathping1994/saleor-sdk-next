@@ -941,6 +941,7 @@ export const CHECKOUT_PAYMENT_METHOD_UPDATE = gql`
           cashbackDiscountAmount
           couponDiscount
           prepaidDiscountAmount
+          codCharge
           platformChargeAmount
         }
         cashback {
