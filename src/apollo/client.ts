@@ -418,6 +418,8 @@ const persistedQueryLink = new ApolloLink((operation, forward) => {
   const hashInput = `${operationName || ""}:${queryString}`;
   const hashId = sha256(hashInput);
 
+  console.log("PARTH: op name::", operationName, "hashId::", hashId)
+
   operation.extensions = {
     ...operation.extensions,
     persistedQuery: {

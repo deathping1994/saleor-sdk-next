@@ -894,6 +894,7 @@ export const checkout = ({
     updateShippingMethod = true,
     isRecalculate = true
   ) => {
+    console.log("PARTH: checkoutPaymentMethodUpdate called")
     client.writeQuery({
       query: GET_LOCAL_CHECKOUT,
       data: {
@@ -925,6 +926,7 @@ export const checkout = ({
         mutation: CHECKOUT_PAYMENT_METHOD_UPDATE,
         variables,
         update: (_, { data }) => {
+          console.log("PARTH: new checkout::", data?.checkoutPaymentMethodUpdate?.checkout)
           setLocalCheckoutInCache(
             client,
             data?.checkoutPaymentMethodUpdate?.checkout,
