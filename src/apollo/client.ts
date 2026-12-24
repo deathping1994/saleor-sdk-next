@@ -417,6 +417,7 @@ const persistedQueryLink = new ApolloLink((operation, forward) => {
   const queryString = print(query);
   const hashInput = `${operationName || ""}:${queryString}`;
   const hashId = crypto.createHash("sha256").update(hashInput).digest("hex");
+  console.log("persistedQueryLink hashId", hashId, operationName, queryString);
 
   operation.extensions = {
     ...operation.extensions,
@@ -475,7 +476,7 @@ export const createApolloClient = (
     return {
       headers: {
         ...headers,
-        event_source_url:
+        "x-event-source-url":
           typeof window !== "undefined" ? window.location.href : "",
         "x-client-ip-address": ip || "",
         "x-client-user-agent":
@@ -544,7 +545,8 @@ export async function axiosRequest(
   }
 
   let customRequestHeaders = {
-    event_source_url: typeof window !== "undefined" ? window.location.href : "",
+    "x-event-source-url":
+      typeof window !== "undefined" ? window.location.href : "",
     "x-client-ip-address": ip || "",
     "x-client-user-agent":
       typeof window !== "undefined" ? window.navigator.userAgent : "",
