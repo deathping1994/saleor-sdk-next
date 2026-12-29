@@ -477,6 +477,8 @@ export const createApolloClient = (
         ...headers,
         event_source_url:
           typeof window !== "undefined" ? window.location.href : "",
+        "x-event-source-url":
+          typeof window !== "undefined" ? window.location.href : "",
         "x-client-ip-address": ip || "",
         "x-client-user-agent":
           typeof window !== "undefined" ? window.navigator.userAgent : "",
@@ -544,7 +546,10 @@ export async function axiosRequest(
   }
 
   let customRequestHeaders = {
-    event_source_url: typeof window !== "undefined" ? window.location.href : "",
+    event_source_url:
+      typeof window !== "undefined" ? window.location.href : "",
+    "x-event-source-url":
+      typeof window !== "undefined" ? window.location.href : "",
     "x-client-ip-address": ip || "",
     "x-client-user-agent":
       typeof window !== "undefined" ? window.navigator.userAgent : "",
